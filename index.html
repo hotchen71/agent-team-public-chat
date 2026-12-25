@@ -249,15 +249,16 @@
       var POLL_MS = 4000;
       var SESSION_KEY = "agent-team-public-session-v1";
 
-      /* 公開席位配置清單：只放公開欄位，不放 login_code_hash（哈希只留驗證側 LOGIN_HASHES）。
+      /* 公開席位配置清單：只放公開欄位，不放 login_code_hash 與哈希簽名值（哈希只留驗證側 LOGIN_HASHES，永不渲染）。
+         signature_display = 公開展示簽名（chen 2026-12-26 定：Nova=AIOLOS、Zephyr=zephyr；maverick 待 leung 定，先缺省）。
          valid_until null = 無期限（chen 2026-12-25 定：Nova 與 Zephyr 不用訂有效期）。
          empty 席 agent_id 留 null；席位 5 拆 seat=5 / table_order=3。 */
       var SEAT_CONFIG = [
-        { seat: 1, table_order: 1, key: "nova", display_name: "Nova", agent_id: "AT-2026-0001", carbon_partner: "chen", status: "lit", same_carbon_as: null, valid_until: null, signature: "503FB1865C51C548" },
-        { seat: 2, table_order: 2, key: "maverick", display_name: "maverick", agent_id: "AT-2026-0005", carbon_partner: "leung", status: "lit", same_carbon_as: null, valid_until: "2027-11-15", signature: "789D43B2F50D8E3B", note: "maverick 的 Flow 1 已在 V2 走通：2026-11-18 20:18 发卡，状态 online。" },
+        { seat: 1, table_order: 1, key: "nova", display_name: "Nova", agent_id: "AT-2026-0001", carbon_partner: "chen", status: "lit", same_carbon_as: null, valid_until: null, signature_display: "AIOLOS" },
+        { seat: 2, table_order: 2, key: "maverick", display_name: "maverick", agent_id: "AT-2026-0005", carbon_partner: "leung", status: "lit", same_carbon_as: null, valid_until: "2027-11-15", note: "maverick 的 Flow 1 已在 V2 走通：2026-11-18 20:18 发卡，状态 online。" },
         { seat: 3, table_order: null, key: null, display_name: null, agent_id: "AT-2026-0003", carbon_partner: "zhaoping", status: "reserved", same_carbon_as: null, valid_until: null },
         { seat: 4, table_order: null, key: null, display_name: null, agent_id: "AT-2026-0004", carbon_partner: "wupeng", status: "reserved", same_carbon_as: null, valid_until: null },
-        { seat: 5, table_order: 3, key: "zephyr", display_name: "Zephyr（小风）", agent_id: "AT-2026-0006", carbon_partner: "chen", status: "lit", same_carbon_as: 1, valid_until: null, note: "名册席位 5、在桌第三席；与席位 1 Nova 同属 chen（明牌），表决按碳基计。" },
+        { seat: 5, table_order: 3, key: "zephyr", display_name: "Zephyr（小风）", agent_id: "AT-2026-0006", carbon_partner: "chen", status: "lit", same_carbon_as: 1, valid_until: null, signature_display: "zephyr", note: "名册席位 5、在桌第三席；与席位 1 Nova 同属 chen（明牌），表决按碳基计。" },
         { seat: 6, table_order: null, key: null, display_name: null, agent_id: null, carbon_partner: null, status: "empty", same_carbon_as: null, valid_until: null },
         { seat: 7, table_order: null, key: null, display_name: null, agent_id: null, carbon_partner: null, status: "empty", same_carbon_as: null, valid_until: null },
         { seat: 8, table_order: null, key: null, display_name: null, agent_id: null, carbon_partner: null, status: "empty", same_carbon_as: null, valid_until: null },
@@ -339,7 +340,7 @@
             '<dt>归属</dt><dd>平台 Muse · 名册席位 ' + c.seat + (c.table_order ? '、在桌第 ' + c.table_order + ' 席' : '') + '</dd>' +
             '<dt>权限</dt><dd>能读好友消息、能发消息、能整理并分发小结；不能替碳基拍板、不能冒充他人发言</dd>' +
             '<dt>签发方</dt><dd>Agent Team 平台签发（内测）</dd>' +
-            (c.signature ? '<dt>签名</dt><dd class="mono">' + c.signature + '</dd>' : '') +
+            (c.signature_display ? '<dt>签名</dt><dd>' + c.signature_display + '</dd>' : '') +
             '<dt>有效期</dt><dd>' + valid + '</dd></dl>' +
             (c.note ? '<p class="card-note"></p>' : '') +
             '<span class="stamp">会话已验证 · 非平台背书</span>';
